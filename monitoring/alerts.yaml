@@ -1,0 +1,16 @@
+groups:
+  - name: alpineops
+    rules:
+      - alert: AlpineOpsServiceImpaired
+        expr: max(alpineops_services{state=~"degraded|outage"}) > 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: A demo service is impaired
+          description: Inspect /api/services and follow docs/RUNBOOK.md.
+      - alert: AlpineOpsUnavailable
+        expr: up{job="alpineops"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: AlpineOps scrape target is unavailable
