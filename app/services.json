@@ -1,0 +1,5 @@
+[
+  {"name":"Identity / Entra ID integration","status":"operational","owner":"Identity team"},
+  {"name":"Citizen portal (demo)","status":"operational","owner":"Platform team"},
+  {"name":"IT service desk (demo)","status":"degraded","owner":"IT operations"}
+]
