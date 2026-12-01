@@ -1,0 +1,8 @@
+# Merge into a separately installed Prometheus in namespace monitoring.
+scrape_configs:
+  - job_name: alpineops
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["alpineops.alpineops.svc.cluster.local:80"]
+rule_files:
+  - /etc/prometheus/alerts.yaml
